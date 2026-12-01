@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/* ==================================================================
+   LAYS AÇAÍTERIA — SISTEMA DE DESIGN
+   Paleta oficial definida no PRD §2.1
+   ================================================================== */
+
+@theme {
+  /* --- Cores da marca --- */
+  --color-roxo: #790044;
+  --color-roxo-escuro: #350020;
+  --color-magenta: #a0005b;
+  --color-amarelo: #f5e500;
+  --color-rosa-claro: #f5e9ed;
+  --color-verde: #168b62;
+  --color-roxo-medio: #5c0735;
+  --color-roxo-suave: #f7f0f4;
+
+  /* --- Tipografia --- */
+  --font-display: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-fun: var(--font-fredoka), "Poppins", system-ui, sans-serif;
+  /* Serifa do wordmark "Lay's" (referência: logo da fachada) */
+  --font-marca: var(--font-playfair), Georgia, "Times New Roman", serif;
+
+  /* --- Raios --- */
+  --radius-card: 1.75rem;
+  --radius-pill: 999px;
+
+  /* --- Sombras --- */
+  --shadow-card: 0 10px 30px -12px rgba(53, 0, 32, 0.25);
+  --shadow-card-hover: 0 26px 50px -18px rgba(53, 0, 32, 0.4);
+  --shadow-pop: 0 20px 45px -15px rgba(160, 0, 91, 0.45);
+
+  /* --- Animações --- */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+  --animate-spin-slow: spin 16s linear infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-18px) rotate(-2deg);
+    }
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.06);
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+/* ==================================================================
+   BASE
+   ================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #fffdfb;
+  color: var(--color-roxo-escuro);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-amarelo);
+  color: var(--color-roxo-escuro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amarelo);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Barra de rolagem discreta na cor da marca */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-rosa-claro);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-magenta), var(--color-roxo));
+  border-radius: 999px;
+  border: 2px solid var(--color-rosa-claro);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-roxo-escuro);
+}
+
+/* ==================================================================
+   UTILITÁRIOS DE MARCA
+   ================================================================== */
+
+.texto-dourado {
+  background: linear-gradient(92deg, var(--color-amarelo) 0%, #fff3a6 50%, var(--color-amarelo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.texto-magenta {
+  background: linear-gradient(92deg, var(--color-magenta), #e4469a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-amarelo {
+  background: linear-gradient(135deg, var(--color-amarelo) 0%, #ffe600 100%);
+  color: var(--color-roxo-escuro);
+  box-shadow: 0 10px 25px -8px rgba(245, 229, 0, 0.65);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+.btn-amarelo:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 34px -10px rgba(245, 229, 0, 0.75);
+  filter: brightness(1.05);
+}
+.btn-amarelo:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-roxo {
+  background: linear-gradient(135deg, var(--color-roxo) 0%, var(--color-magenta) 100%);
+  color: #fff;
+  box-shadow: 0 12px 28px -10px rgba(121, 0, 68, 0.6);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.25s ease;
+}
+.btn-roxo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 38px -12px rgba(121, 0, 68, 0.7);
+}
+
+.btn-ghost {
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+  transform: translateY(-3px);
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.35s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Textura sutil de bolinhas ao fundo de seções */
+.textura-pontos {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+.textura-pontos-claro {
+  background-image: radial-gradient(rgba(121, 0, 68, 0.09) 1.5px, transparent 1.6px);
+  background-size: 24px 24px;
+}
+
+.linha-dourada {
+  background: linear-gradient(90deg, transparent, var(--color-amarelo), transparent);
+}
+
+/* ==================================================================
+   ANIMAÇÕES DE ILUSTRAÇÃO
+   ================================================================== */
+
+/*
+  `transform-box: fill-box` + `transform-origin: center` fazem a
+  animação usar a própria fruta como referência, em vez da origem
+  do viewBox — assim elas flutuam no lugar certo.
+*/
+.illus-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float 7s ease-in-out infinite;
+}
+
+.selo-badge {
+  font-family: var(--font-fun);
+  letter-spacing: 0.04em;
+}
+
+/* Transição de etapas do montador */
+.etapa-enter {
+  animation: etapa-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes etapa-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Marca de seleção em cards escolhidos */
+.opcao-selecionada {
+  box-shadow:
+    0 0 0 3px var(--color-amarelo),
+    0 16px 32px -14px rgba(160, 0, 91, 0.55) !important;
+  transform: translateY(-4px);
+}
+
+/* Zoom suave de imagens (galeria) */
+.zoom-suave {
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.zoom-suave:hover {
+  transform: scale(1.08);
+}
+
+/* Barra de progresso do montador */
+.barra-progresso {
+  background: linear-gradient(90deg, var(--color-magenta), var(--color-amarelo));
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* ==================================================================
+   REVELAÇÃO AO ROLAR (Reveal.tsx)
+   O conteúdo nasce visível no HTML; o JS oculta antes da pintura e
+   usa estas classes para animar. Sem JS, o conteúdo continua visível.
+   ================================================================== */
+
+.reveal-bloco {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 32px));
+}
+
+/* A transição só existe no estado final: ocultar é instantâneo (e
+   acontece antes da pintura), aparecer anima com o delay escolhido. */
+.reveal-bloco.reveal-visivel {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) var(--reveal-delay, 0s),
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) var(--reveal-delay, 0s);
+}
+
+/* ==================================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .illus-float,
+  .etapa-enter {
+    animation: none !important;
+  }
+
+  /* Cinturão e suspensório: com movimento reduzido, nenhum bloco de
+     conteúdo pode ficar escondido, mesmo que o JS falhe. */
+  .reveal-bloco {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
